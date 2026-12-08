@@ -22,7 +22,8 @@
   var due = parseInt(q.get('duedate') || '0', 10);
   if (!due) { due = Math.floor(Date.now() / 1000) + 300; }
   var dest = 'due://x-callback-url/add?title=' + encodeURIComponent(title)
-    + '&duedate=' + due + '&timezone=Asia/Tokyo';
+    + '&duedate=' + due + '&timezone=Asia/Tokyo'
+    + '&x-success=' + encodeURIComponent('hatch://s/gui-zhai-ruto');
   document.getElementById('dest').textContent = dest;
   document.getElementById('info').textContent =
     'タイトル: ' + title + ' / 期限: ' + new Date(due * 1000).toLocaleString('ja-JP');
