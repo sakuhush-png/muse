@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due中継（本物サイト版テスト）</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 24px; line-height: 1.6; }
+  a.btn { display: block; text-align: center; background: #f5c518; color: #111; font-weight: 700;
+          padding: 18px; border-radius: 12px; text-decoration: none; font-size: 20px; margin: 20px 0; }
+  code { word-break: break-all; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Due中継（本物サイト版）</h1>
+<p id="info">読み込み中…</p>
+<a class="btn" id="open" href="#">Dueを開く</a>
+<p>飛び先: <code id="dest"></code></p>
+<script>
+  var q = new URLSearchParams(location.search);
+  var title = q.get('title') || '中継テスト';
+  var due = parseInt(q.get('duedate') || '0', 10);
+  if (!due) { due = Math.floor(Date.now() / 1000) + 300; }
+  var dest = 'due://x-callback-url/add?title=' + encodeURIComponent(title)
+    + '&duedate=' + due + '&timezone=Asia/Tokyo';
+  document.getElementById('dest').textContent = dest;
+  document.getElementById('info').textContent =
+    'タイトル: ' + title + ' / 期限: ' + new Date(due * 1000).toLocaleString('ja-JP');
+  var a = document.getElementById('open');
+  a.href = dest;
+  // ページが本物のSafariで開かれていれば、自動遷移でもDueが開くはず
+  setTimeout(function () { location.href = dest; }, 600);
+</script>
+</body>
+</html>
